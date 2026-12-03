@@ -1,3 +1,9 @@
+// 附录2 的 ALU 编码保留：000=and 010=add 110=sub 111=slt
+// 为支持快速排序新增：011=xor 100=sll 101=sra
+
+
+
+
 module alu #(parameter WIDTH = 32)(
 input [WIDTH-1:0] a,b,
 input [4:0] shamt,

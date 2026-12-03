@@ -15,3 +15,4 @@ assign rd1=ra1?RAM[ra1]:0;
 assign rd2=ra2?RAM[ra2]:0;//如果是0就固定输出0
 endmodule   
 //参考的是ppt设计篇 第七页  更改为32个 32位的寄存器
+//多加了一个 wa != 0 保护（$0 恒为 0，写不进）
