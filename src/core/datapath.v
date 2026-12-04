@@ -58,3 +58,7 @@ regfile #(WIDTH, REGBITS) rf(clk, regwrite, ra1, ra2, wa, wd, rd1, rd2);
     alu #(WIDTH) alunit(src1, src2, instr[10:6], alucont, aluresult); // shamt 来自 IR[10:6]
     zerodetect #(WIDTH) zd(aluresult, zero);
 endmodule
+
+//对于操作数A,B  这里有一个注意点，按照课件设计篇里的注意点，既然 R 型指令占了大多数，不妨在每条指令的译码节拍都先将 rs、rt 取出。
+//这里的实现是将寄存器堆的读端口1、2的输出分别送到 A、B 寄存器，A、B 寄存器在译码节拍就已经取出 rs、rt 的值了。这样在执行节拍就可以直接使用 A、B 寄存器的值了，而不需要再去访问寄存器堆。
+//不过要注意这里的flop，没有使能，也就是说，每个时钟上升沿都在锁存rd1  rd2
