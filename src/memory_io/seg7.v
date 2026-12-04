@@ -7,7 +7,7 @@ module seg7(
 input clk,
 input [31:0] d_sign,d_h,d_t,d_u,
 output reg[7:0] seg,  //段选
-output reg[3:0] an   /位选
+output reg[3:0] an   //位选
 
 
 );

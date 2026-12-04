@@ -8,7 +8,7 @@ module alu #(parameter WIDTH = 32)(
 input [WIDTH-1:0] a,b,
 input [4:0] shamt,
 input [2:0] alucont,
-output reg [WIDTH-1:0] result,);
+output reg [WIDTH-1:0] result);
 
 always@(*) begin
     case(alucont)

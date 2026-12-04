@@ -1,7 +1,7 @@
 module mux4#(parameter WIDTH=32)(
 input [WIDTH-1:0] d3,d2,d1,d0,
 input [1:0] s,
-output [WIDTH-1:0] y
+output reg [WIDTH-1:0] y
 );
 always@(*)begin
     case(s)
