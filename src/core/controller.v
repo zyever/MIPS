@@ -9,7 +9,8 @@ module controller(
 input clk,reset,
 input [5:0] op,funct,
 input zero,//alu的zero标志
-output reg memread,memwrite,alusrca,iord,pcen,regwrite,irwrite,
+output reg memread,memwrite,alusrca,iord,regwrite,irwrite,
+output pcen,
 output reg [1:0] memtoreg,regdst,pcsource,
 output reg [2:0] aluop,alusrcb
 );
@@ -91,8 +92,8 @@ irwrite = 0; pcwrite = 0; pcwritecond = 0;
  case(state)
  
  FETCH:begin
-    memread=1;iwrite=1;
-    alusrb=3'b001;   // alusrcb : ALU 第二操作数：000=B，001=4，010=signimm，011=signimm<<2，100=zeroimm 此时alusrca还是0，所以alu执行的是pc+4
+    memread=1;irwrite=1;
+    alusrcb=3'b001;   // alusrcb : ALU 第二操作数：000=B，001=4，010=signimm，011=signimm<<2，100=zeroimm 此时alusrca还是0，所以alu执行的是pc+4
     pcwrite=1; pcsource=2'b00;  //pc=pc+4
 
  end

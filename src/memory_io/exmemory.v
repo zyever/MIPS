@@ -18,9 +18,15 @@ output [31:0] memdata,
 //外设
 input[7:0] sw,
 input[7:0] btn,
-output[15:0] led,
+output reg[15:0] led,
 //显示缓冲
 output[31:0] disp_sign,disp_h,disp_t,disp_u);
+reg [31:0] rom [0:1023];
+    reg [31:0] ram [0:1023];
+    reg [31:0] disp [0:3];
+
+
+
 
  integer i;
     initial begin
