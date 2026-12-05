@@ -5,7 +5,8 @@ input [REGBITS-1:0]   ra1,ra2,wa,
 input [WIDTH-1:0]   wd,
 output [WIDTH-1:0]  rd1,rd2);
 reg [WIDTH-1:0] RAM[(1<<REGBITS)-1:0];
-
+integer i;
+initial for (i = 0; i < (1<<REGBITS); i = i + 1) RAM[i] = 0;
 always @(posedge clk ) begin
 if(regwrite&&wa!=0)
 RAM[wa] <= wd;
