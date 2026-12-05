@@ -54,8 +54,8 @@ reg [31:0] rom [0:1023];
   memdata_r = ram[adr[11:2]];                // RAM
             end
   default: begin
-                if (adr == 32'hfffe)      memdata_r = {24'b0, sw};   // 拨码
-  else if (adr == 32'hfffb) memdata_r = {27'b0, btn};  // 按键
+                if (adr[15:0] == 16'hfffe)      memdata_r = {24'b0, sw};   // 拨码
+  else if (adr[15:0] == 16'hfffb) memdata_r = {27'b0, btn};  // 按键
                 else                      memdata_r = 32'h00000000;//防止非法地址时出现未知值
             end
         endcase
@@ -70,8 +70,8 @@ reg [31:0] rom [0:1023];
                 else
                     ram[adr[11:2]] <= writedata;               // RAM
             end
-            else if (adr == 32'hfff9)  led[7:0]  <= writedata[7:0];
-            else if (adr == 32'hfffa)  led[15:8] <= writedata[7:0];
+            else if (adr[15:0] == 16'hfff9)  led[7:0]  <= writedata[7:0];
+            else if (adr[15:0] == 16'hfffa)  led[15:8] <= writedata[7:0];
         end
     end
 
