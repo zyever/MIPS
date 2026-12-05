@@ -100,7 +100,7 @@ irwrite = 0; pcwrite = 0; pcwritecond = 0;
  DECODE:begin
 alusrcb=3'b011; //让alu计算分支目标的地址    计算分支目标的地址是 pc+4+signimm<<2  pc指的是跳转指令的地址，但是译码阶段的pc已经+4了，这里要注意。
                                    // 符号扩展是因为立即数是16位的，左移2位是因为地址是字节寻址的，而指令是按字寻址的，所以要左移2位。这个立即数是指令中的偏移量，表示从当前指令的下一条指令开始的偏移量。
-end
+end                                 //也就是说这个偏移量是指令的个数
 
 MEMADR:begin
 alusrca=1; alusrcb=3'b010;  //alusrca  ALU 第一操作数：0=pc，1=a

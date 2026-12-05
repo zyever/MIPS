@@ -1,0 +1,14 @@
+../../src/components/alu.v
+../../src/components/flop.v
+../../src/components/flopen.v
+../../src/components/flopenr.v
+../../src/components/mux2.v
+../../src/components/mux4.v
+../../src/components/regfile.v
+../../src/components/zerodetect.v
+../../src/core/alucontrol.v
+../../src/core/controller.v
+../../src/core/datapath.v
+../../src/core/mips.v
+../../src/memory_io/exmemory.v
+tb_quicksort.v
